@@ -1,0 +1,32 @@
+---
+import { getSite, hrefOf } from '../lib/site';
+const site = await getSite();
+const year = new Date().getFullYear();
+---
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-name">{site.brandName}</p>
+        {site.brandLatin && <p class="foot-latin" lang="en" dir="ltr">{site.brandLatin}</p>}
+        <p>{site.footer.note}</p>
+        <ul class="foot-contact">
+          <li><a href={site.mapsHref} target="_blank" rel="noopener">{site.address.street}, {site.address.city}<span class="sr-only"> ({site.ui.newTab})</span></a></li>
+          <li><a href={site.phoneHref} dir="ltr">{site.phoneDisplay}</a></li>
+          <li><a href={`mailto:${site.email}`} dir="ltr">{site.email}</a></li>
+          {site.instagram.map((i) => <li><a href={i.href} target="_blank" rel="noopener"><span dir="ltr">@{i.label}</span><span class="sr-only"> (אינסטגרם, {site.ui.newTab})</span></a></li>)}
+        </ul>
+      </div>
+      {site.footer.groups.map((g) => (
+        <div>
+          <p class="foot-title">{g.title}</p>
+          <ul>{g.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </div>
+      ))}
+    </div>
+    <p class="foot-bottom">
+      <span>© {year} {site.brandName}</span>
+      {site.footer.legal.map((l) => <a href={hrefOf(l)}>{l.label}</a>)}
+    </p>
+  </div>
+</footer>

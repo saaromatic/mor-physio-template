@@ -1,0 +1,17 @@
+---
+// עמוד זימון תורים: מערכת Kuze מוטמעת. אם booking.mode="link" העמוד רק מפנה לקישור.
+import Layout from '../layouts/Layout.astro';
+import { getSite } from '../lib/site';
+const { booking, ui } = await getSite();
+const pg = booking.page;
+---
+<Layout title={pg.seoTitle} description={pg.seoDescription} path={pg.path} og="/og/book.jpg">
+  <section class="book">
+    <div class="wrap">
+      <h1 class="rule">{pg.title}</h1>
+      <p class="lead" style="margin-top:14px">{pg.lead}</p>
+      {booking.mode === 'embed' && <iframe class="book-frame" src={booking.href} title={pg.frameTitle} loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>}
+      <p class="book-fallback"><a href={booking.href} target="_blank" rel="noopener">{pg.fallback}<span class="sr-only"> ({ui.newTab})</span></a></p>
+    </div>
+  </section>
+</Layout>

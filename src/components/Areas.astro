@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import { hrefOf } from '../lib/site';
+const { data } = Astro.props;
+---
+<section class="section" id="areas">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="rule">{data.title}</h2>
+      {data.lead && <p class="lead">{data.lead}</p>}
+    </div>
+    <div class="cards" data-swipe>
+      {data.items.map((item: any) => (
+        <article class="card" id={item.id}>
+          <Image class="card-img" src={item.image} alt={item.imageAlt} widths={[400, 720, 1080]} sizes="(min-width: 900px) 350px, 92vw" style={item.imagePosition ? `object-position:${item.imagePosition}` : undefined} />
+          <div class="card-body">
+            <h3>{item.title}</h3>
+            {item.text && <p>{item.text}</p>}
+            {item.sub && (
+              <ul class="sub">
+                {item.sub.map((s: any) => <li>{s.href ? <a class="sub-link" href={s.href}>{s.title}</a> : <strong>{s.title}</strong>}<span>{s.text}</span></li>)}
+              </ul>
+            )}
+            <a class="btn btn-line btn-small" href={hrefOf(item.link)}>{item.link.label}<span class="sr-only">: {item.title}</span></a>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="swipe-dots" aria-hidden="true"></div>
+  </div>
+</section>

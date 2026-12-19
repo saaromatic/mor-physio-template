@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import { getSite } from '../lib/site';
+interface Props { page: string }
+const { page } = Astro.props;
+const { ui } = await getSite();
+const list = (await getCollection('faq')).filter((f) => f.data.page === page).sort((a, b) => a.data.order - b.data.order).map((f) => f.data);
+---
+<div class="faq">
+  {list.map((f) => (
+    <details>
+      <summary>{f.question}</summary>
+      <div class="answer">
+        {f.draft && <p class="draft-badge">{ui.draft}</p>}
+        {f.answer.map((a) => <p>{a}</p>)}
+      </div>
+    </details>
+  ))}
+</div>

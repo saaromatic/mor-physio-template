@@ -1,0 +1,18 @@
+---
+// כפתור זימון תורים. הכל מגיע מקובץ ההגדרות (settings/site.json → booking):
+// mode="embed" → עמוד /book עם המערכת מוטמעת; mode="link" → קישור ישיר ל-Kuze בחלון חדש.
+import { getSite } from '../lib/site';
+interface Props { small?: boolean; variant?: 'primary' | 'line' }
+const { small = false, variant = 'primary' } = Astro.props;
+const { booking, ui } = await getSite();
+const embed = booking.mode === 'embed';
+---
+{embed ? (
+  <a class:list={['btn', `btn-${variant}`, small && 'btn-small']} href={booking.page.path}>{booking.label}</a>
+) : (
+  <a class:list={['btn', `btn-${variant}`, small && 'btn-small']} href={booking.href} target="_blank" rel="noopener">
+    {booking.label}
+    <svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6H6v12h12v-4M14 4h6v6M20 4l-9 9"/></svg>
+    <span class="sr-only">({ui.newTab})</span>
+  </a>
+)}

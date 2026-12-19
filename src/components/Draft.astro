@@ -1,0 +1,6 @@
+---
+// סימון ברור לטקסט שמחכה לאישור של מור
+import { getSite } from '../lib/site';
+const { ui } = await getSite();
+---
+<p class="draft-badge">{ui.draft}</p>

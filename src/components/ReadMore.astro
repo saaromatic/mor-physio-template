@@ -1,0 +1,13 @@
+---
+// פסקאות: visible הראשונות גלויות; השאר מאחורי "להמשך קריאה" בנייד בלבד (נשארות ב-DOM לגוגל)
+import { getSite } from '../lib/site';
+interface Props { paragraphs: string[]; visible?: number }
+const { paragraphs, visible = 1 } = Astro.props;
+const { ui } = await getSite();
+const shown = paragraphs.slice(0, visible), rest = paragraphs.slice(visible);
+---
+<div class="prose readmore">
+  {shown.map((p) => <p>{p}</p>)}
+  {rest.length > 0 && <div class="readmore-rest">{rest.map((p) => <p>{p}</p>)}</div>}
+  {rest.length > 0 && <button class="readmore-btn" type="button" aria-expanded="false" data-more={ui.readMore} data-less={ui.readLess}>{ui.readMore}</button>}
+</div>

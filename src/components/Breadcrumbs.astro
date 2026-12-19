@@ -1,0 +1,13 @@
+---
+import { getSite } from '../lib/site';
+interface Props { items: { name: string; path: string }[] }
+const { items } = Astro.props;
+const { ui } = await getSite();
+---
+<nav class="crumbs" aria-label={ui.breadcrumbs}>
+  <ol>
+    {items.map((it, i) => (
+      <li>{i < items.length - 1 ? <a href={it.path}>{it.name}</a> : <span aria-current="page">{it.name}</span>}</li>
+    ))}
+  </ol>
+</nav>

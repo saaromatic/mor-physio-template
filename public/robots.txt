@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /
+
+# האתר ב-preview ועדיין לא מאונדקס. בהשקה: להחליף ל-Allow: / ולהוסיף Sitemap.
+# Sitemap: https://mor-physio.vercel.app/sitemap.xml

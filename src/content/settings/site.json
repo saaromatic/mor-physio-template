@@ -1,0 +1,155 @@
+{
+  "brandName": "מור מועלם",
+  "brandLatin": "",
+  "tagline": "פיזיותרפיה ותנועה",
+  "owner": "מור מועלם",
+  "phoneDisplay": "053-575-3645",
+  "phoneHref": "tel:+972535753645",
+  "email": "morarchimedes@gmail.com",
+  "address": {
+    "street": "אלנבי 76",
+    "city": "תל אביב"
+  },
+  "mapsHref": "https://www.google.com/maps/search/?api=1&query=%D7%90%D7%9C%D7%A0%D7%91%D7%99+76+%D7%AA%D7%9C+%D7%90%D7%91%D7%99%D7%91",
+  "booking": {
+    "label": "לקביעת תור",
+    "href": "https://mor.kuze.co.il",
+    "mode": "embed",
+    "page": {
+      "path": "/book",
+      "title": "קביעת תור",
+      "lead": "בוחרים טיפול ומועד פנוי במערכת הזימון של המכון.",
+      "frameTitle": "מערכת זימון התורים של המכון",
+      "fallback": "המערכת לא נטענת? לפתיחת עמוד הזימון בחלון חדש",
+      "seoTitle": "קביעת תור | מור מועלם, פיזיותרפיה בתל אביב",
+      "seoDescription": "קביעת תור לטיפול פיזיותרפיה במכון של מור מועלם, אלנבי 76 תל אביב."
+    }
+  },
+  "instagram": [
+    {
+      "label": "mor_physiomove",
+      "href": "https://www.instagram.com/mor_physiomove/"
+    },
+    {
+      "label": "wellmove_pt_",
+      "href": "https://www.instagram.com/wellmove_pt_"
+    }
+  ],
+  "nav": [
+    {
+      "label": "המכון",
+      "href": "/clinic"
+    },
+    {
+      "label": "קורסים וסדנאות",
+      "href": "/flexibility"
+    },
+    {
+      "label": "קורס אנטומיה",
+      "href": "/anatomy-course"
+    },
+    {
+      "label": "הספר",
+      "href": "/yoga-anatomy-book"
+    },
+    {
+      "label": "מי אני",
+      "href": "/about"
+    },
+    {
+      "label": "צור קשר",
+      "href": "/contact"
+    }
+  ],
+  "footer": {
+    "note": "מכון פיזיותרפיה במרכז תל אביב",
+    "legal": [
+      {
+        "label": "הצהרת נגישות, פרטיות ותנאי שימוש",
+        "href": "/legal",
+        "live": true
+      }
+    ],
+    "groups": [
+      {
+        "title": "תחומי טיפול",
+        "links": [
+          {
+            "label": "שיקום רצפת האגן",
+            "href": "/pelvic-floor"
+          },
+          {
+            "label": "רצפת אגן לגברים",
+            "href": "/pelvic-floor-men"
+          },
+          {
+            "label": "הריון ואחרי לידה",
+            "href": "/pregnancy-postpartum"
+          },
+          {
+            "label": "היפרדות בטנית",
+            "href": "/diastasis-recti"
+          },
+          {
+            "label": "פציעות ספורט",
+            "href": "/sports-injuries"
+          },
+          {
+            "label": "אקרובטיקה אווירית וקליסטניקס",
+            "href": "/aerial-calisthenics"
+          },
+          {
+            "label": "רקדנים ויוגה",
+            "href": "/dancers-yoga"
+          },
+          {
+            "label": "דיקור יבש",
+            "href": "/dry-needling"
+          }
+        ]
+      },
+      {
+        "title": "ללמוד עם מור",
+        "links": [
+          {
+            "label": "קורסי גמישות וסדנאות",
+            "href": "/flexibility"
+          },
+          {
+            "label": "קורס אנטומיה אונליין",
+            "href": "/anatomy-course"
+          },
+          {
+            "label": "הספר: האנטומיה והפיזיולוגיה של היוגה",
+            "href": "/yoga-anatomy-book"
+          },
+          {
+            "label": "מי אני",
+            "href": "/about"
+          }
+        ]
+      }
+    ]
+  },
+  "ui": {
+    "skip": "דלג לתוכן הראשי",
+    "menu": "תפריט",
+    "readMore": "להמשך קריאה",
+    "readLess": "פחות",
+    "prev": "הקודם",
+    "next": "הבא",
+    "newTab": "נפתח בחלון חדש",
+    "draft": "טיוטה לאישור מור",
+    "home": "בית",
+    "breadcrumbs": "פירורי לחם",
+    "faqTitle": "שאלות נפוצות"
+  },
+  "noindex": true,
+  "siteUrl": "https://mor-physio.vercel.app",
+  "whatsappHref": "",
+  "og": {
+    "siteName": "מור מועלם",
+    "locale": "he_IL",
+    "defaultImage": "/og/home.jpg"
+  }
+}

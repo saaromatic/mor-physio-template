@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import BookButton from '../components/BookButton.astro';
+import Areas from '../components/Areas.astro';
+import Workshops from '../components/Workshops.astro';
+import About from '../components/About.astro';
+import Contact from '../components/Contact.astro';
+import { getSite } from '../lib/site';
+import { graph, clinic, person } from '../lib/schema';
+
+const page = (await getEntry('pages', 'home'))!.data;
+const site = await getSite();
+const jsonld = graph({ '@type': 'WebSite', name: site.brandName, url: site.siteUrl, inLanguage: 'he' }, clinic(site), person(site, page.about.paragraphs[0]));
+---
+<Layout title={page.seo.title} description={page.seo.description} path="/" og="/og/home.jpg" jsonld={jsonld}>
+  <section class="hero">
+    <div class="hero-media">
+      <Image src={page.hero.image} alt={page.hero.imageAlt} widths={[480, 800, 1200]} sizes="(min-width: 900px) 520px, 100vw" loading="eager" fetchpriority="high" />
+    </div>
+    <div class="hero-text">
+      <p class="eyebrow">{page.hero.eyebrow}</p>
+      <h1>{page.hero.title}</h1>
+      <p class="lead">{page.hero.lead}</p>
+      <div class="actions">
+        <BookButton />
+        <a class="btn btn-line" href={page.hero.secondary.href}>{page.hero.secondary.label}</a>
+      </div>
+    </div>
+  </section>
+  <Areas data={page.areas} />
+  <Workshops data={page.workshops} page="home" />
+  <About data={page.about} />
+  <Contact data={page.contact} />
+</Layout>

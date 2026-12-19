@@ -1,0 +1,34 @@
+---
+// סדנאות עתידיות. בלי סדנאות: בדף הבית הסקשן לא מופיע; בעמוד עם empty מוצגת הודעה.
+import { upcomingWorkshops, dateLabel, dayLabel } from '../lib/workshops';
+interface Props { data: { title: string; lead?: string; cta: string; empty?: string; id?: string; tone?: string }; page: string }
+const { data, page } = Astro.props;
+const list = (await upcomingWorkshops()).filter((w) => w.pages.includes(page));
+const ext = (h?: string) => !!h && h.startsWith('http');
+---
+{(list.length > 0 || data.empty) && (
+  <section class:list={['section', data.tone === 'sage' && 'section-sage']} id={data.id ?? 'workshops'} data-dates>
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="rule">{data.title}</h2>
+        {data.lead && <p class="lead">{data.lead}</p>}
+      </div>
+      {list.length > 0 && (
+        <div class="dates">
+          {list.map((w) => (
+            <div class="date-row" data-until={w.until}>
+              <p class="date-day">{dateLabel(w.date)}</p>
+              <div>
+                <h3>{w.title}</h3>
+                <p class="date-meta">{dayLabel(w.date)}{w.time && `, ${w.time}`} · {w.place}{w.price && ` · ${w.price}`}</p>
+                <p>{w.summary}</p>
+              </div>
+              <a class="btn btn-line btn-small" href={w.signupHref || '/contact'} target={ext(w.signupHref) ? '_blank' : undefined} rel={ext(w.signupHref) ? 'noopener' : undefined}>{data.cta}<span class="sr-only">: {w.title}</span></a>
+            </div>
+          ))}
+        </div>
+      )}
+      {data.empty && <p class="empty-note" data-empty hidden={list.length > 0}>{data.empty} <a href="/contact">להשארת פרטים</a></p>}
+    </div>
+  </section>
+)}

@@ -1,0 +1,26 @@
+{
+  "name": "mor-physio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "export PATH=\"$HOME/.local/share/node-22/bin:$PATH\" && astro dev --host 127.0.0.1 --port 4331",
+    "build": "export PATH=\"$HOME/.local/share/node-22/bin:$PATH\" && astro build",
+    "preview": "export PATH=\"$HOME/.local/share/node-22/bin:$PATH\" && astro preview --host 127.0.0.1 --port 4331",
+    "images": "node scripts/build-images.mjs",
+    "check": "export PATH=\"$HOME/.local/share/node-22/bin:$PATH\" && node scripts/run-checks.mjs",
+    "shoot": "export PATH=\"$HOME/.local/share/node-22/bin:$PATH\" && node scripts/shoot.mjs",
+    "og": "export PATH=\"$HOME/.local/share/node-22/bin:$PATH\" && node scripts/build-og.mjs"
+  },
+  "dependencies": {
+    "astro": "7.4.12",
+    "sharp": "0.35.5"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "playwright": "1.64.1"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}

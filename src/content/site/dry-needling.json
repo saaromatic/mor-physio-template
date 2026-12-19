@@ -1,0 +1,76 @@
+{
+  "order": 9,
+  "crumb": "דיקור יבש",
+  "draft": true,
+  "schema": "service",
+  "seo": {
+    "title": "דיקור יבש בתל אביב | פיזיותרפיה אצל מור מועלם",
+    "description": "דיקור יבש במכון פיזיותרפיה במרכז תל אביב: טיפול שנמצא כיעיל בהגברת טווחי תנועה ובהפחתת כאבים, כחלק מתוכנית שיקום. אלנבי 76."
+  },
+  "hero": {
+    "eyebrow": "כלים טיפוליים",
+    "title": "דיקור יבש בתל אביב",
+    "lead": "טיפול שנמצא כיעיל בהגברת טווחי תנועה וכפועל יוצא גם הפחתת כאבים.",
+    "cta": "book"
+  },
+  "sections": [
+    {
+      "type": "text",
+      "title": "מה זה דיקור יבש",
+      "draft": true,
+      "tone": "plain",
+      "visible": 3,
+      "paragraphs": [
+        "לכתוב: הסבר קצר של מור: מה הטיפול, ובמה הוא שונה מדיקור סיני."
+      ]
+    },
+    {
+      "type": "text",
+      "title": "למי זה מתאים",
+      "draft": true,
+      "tone": "sage",
+      "visible": 3,
+      "paragraphs": [
+        "לכתוב: באילו מצבים מור משתמשת בדיקור יבש, ומתי לא."
+      ]
+    },
+    {
+      "type": "text",
+      "title": "איך נראה הטיפול",
+      "draft": true,
+      "tone": "plain",
+      "visible": 3,
+      "paragraphs": [
+        "לכתוב: כמה זמן, האם כואב, ומה מרגישים אחרי."
+      ]
+    },
+    {
+      "type": "items",
+      "title": "קשור",
+      "tone": "sage",
+      "items": [
+        {
+          "title": "פציעות ספורט",
+          "href": "/sports-injuries"
+        },
+        {
+          "title": "המכון",
+          "href": "/clinic"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "title": "שאלות נפוצות",
+      "page": "dry-needling",
+      "draft": true,
+      "tone": "sage"
+    },
+    {
+      "type": "cta",
+      "title": "לקביעת תור במכון",
+      "text": "אלנבי 76, תל אביב.",
+      "button": "book"
+    }
+  ]
+}

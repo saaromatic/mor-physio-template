@@ -1,0 +1,43 @@
+---
+import { getSite } from '../lib/site';
+import BookButton from './BookButton.astro';
+// data = home.json → contact. title אפשר לדרוס מהעמוד
+const { data, title } = Astro.props;
+const site = await getSite();
+---
+<section class="section" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2 class="rule">{title ?? data.title}</h2>
+      <p class="lead" style="margin-top:14px">{data.lead}</p>
+      <!-- בשלב הזה הטופס לא שולח לשום מקום (data-demo). החיבור לשליחה אמיתית ייעשה לפני ההשקה -->
+      <form class="form" data-demo>
+        <div class="field">
+          <label for="f-name">{data.fields.name} <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="f-phone">{data.fields.phone}</label>
+          <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" dir="ltr" style="text-align:right" />
+        </div>
+        <div class="field">
+          <label for="f-email">{data.fields.email} <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required dir="ltr" style="text-align:right" />
+        </div>
+        <p class="form-note">* {data.required}</p>
+        <button class="btn btn-primary" type="submit">{data.submit}</button>
+        <p class="form-status" role="status" tabindex="-1" hidden>{data.notConnected}</p>
+      </form>
+    </div>
+    <aside class="contact-side" aria-labelledby="details-title">
+      <h3 id="details-title">{data.detailsTitle}</h3>
+      <dl class="details">
+        <div><dt>{data.labels.address}</dt><dd><a href={site.mapsHref} target="_blank" rel="noopener">{site.address.street}, {site.address.city}<span class="sr-only"> ({site.ui.newTab})</span></a></dd></div>
+        <div><dt>{data.labels.phone}</dt><dd><a href={site.phoneHref} dir="ltr">{site.phoneDisplay}</a></dd></div>
+        <div><dt>{data.labels.email}</dt><dd><a href={`mailto:${site.email}`} dir="ltr">{site.email}</a></dd></div>
+        {site.instagram.map((i) => <div><dt>{data.labels.instagram}</dt><dd><a href={i.href} target="_blank" rel="noopener" dir="ltr">@{i.label}<span class="sr-only"> ({site.ui.newTab})</span></a></dd></div>)}
+      </dl>
+      <BookButton />
+    </aside>
+  </div>
+</section>

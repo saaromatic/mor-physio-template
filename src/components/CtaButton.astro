@@ -1,0 +1,10 @@
+---
+import BookButton from './BookButton.astro';
+interface Props { kind: 'book' | 'contact' | 'course' | 'none'; course?: { buyHref?: string; buyLabel: string }; variant?: 'primary' | 'line' }
+const { kind, course, variant = 'primary' } = Astro.props;
+---
+{kind === 'book' && <BookButton variant={variant} />}
+{kind === 'contact' && <a class:list={['btn', `btn-${variant}`]} href="/contact">ליצירת קשר</a>}
+{kind === 'course' && course?.buyHref && (
+  <a class:list={['btn', `btn-${variant}`]} href={course.buyHref} target="_blank" rel="noopener">{course.buyLabel}<span class="sr-only"> (נפתח בחלון חדש)</span></a>
+)}

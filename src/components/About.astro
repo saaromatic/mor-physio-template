@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import { getSite } from '../lib/site';
+const { data } = Astro.props;
+const { ui } = await getSite();
+const [first, ...rest] = data.paragraphs;
+---
+<section class="section section-sage" id="about">
+  <div class="wrap about">
+    <Image class="about-img hide-mobile" src={data.image} alt={data.imageAlt} widths={[480, 800]} sizes="420px" />
+    <div class="about-text readmore">
+      <h2 class="rule">{data.title}</h2>
+      <p style="margin-top:22px">{first}</p>
+      {rest.length > 0 && (
+        <div class="readmore-rest">
+          {rest.map((p: string) => <p style="margin-top:14px">{p}</p>)}
+        </div>
+        <button class="readmore-btn" type="button" aria-expanded="false" data-more={ui.readMore} data-less={ui.readLess}>{ui.readMore}</button>
+      )}
+      {data.more && <p class="more-link"><a href={data.more.href}>{data.more.label}</a></p>}
+    </div>
+  </div>
+</section>

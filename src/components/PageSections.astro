@@ -1,0 +1,48 @@
+---
+// מרנדר את הסקשנים של עמוד מתוך קובץ התוכן שלו (src/content/site/*.json)
+import { Image } from 'astro:assets';
+import { getCollection, getEntry } from 'astro:content';
+import Draft from './Draft.astro';
+import ReadMore from './ReadMore.astro';
+import Rows from './Rows.astro';
+import Faq from './Faq.astro';
+import Workshops from './Workshops.astro';
+import Contact from './Contact.astro';
+import CtaButton from './CtaButton.astro';
+interface Props { sections: any[]; page: string; course?: any }
+const { sections, page, course } = Astro.props;
+const services = (await getCollection('services')).map((s) => s.data).sort((a, b) => a.order - b.order);
+const home = (await getEntry('pages', 'home'))!.data;
+---
+{sections.map((s) => {
+  const cls = ['section', s.tone === 'sage' && 'section-sage', s.draft && 'is-draft'];
+  if (s.type === 'workshops') return <Workshops data={s} page={page} />;
+  if (s.type === 'contact') return <Contact data={home.contact} title={s.title} />;
+  if (s.type === 'cta') return (
+    <section class:list={[...cls, 'cta-band']} id={s.id}>
+      <div class="wrap cta-inner">
+        <div>
+          <h2>{s.title}</h2>
+          {s.text && <p class="lead">{s.text}</p>}
+        </div>
+        <CtaButton kind={s.button} course={course} />
+      </div>
+    </section>
+  );
+  return (
+    <section class:list={cls} id={s.id}>
+      <div class:list={['wrap', s.type === 'text' && s.image && 'split']}>
+        <div class="section-head">
+          {s.draft && <Draft />}
+          <h2 class="rule">{s.title}</h2>
+          {s.lead && <p class="lead">{s.lead}</p>}
+        </div>
+        {s.type === 'text' && <ReadMore paragraphs={s.paragraphs} visible={s.visible} />}
+        {s.type === 'text' && s.image && <Image class="split-img hide-mobile" src={s.image} alt={s.imageAlt ?? ''} widths={[480, 800]} sizes="420px" />}
+        {s.type === 'items' && <Rows items={s.items} numbered={s.numbered} />}
+        {s.type === 'services' && <Rows items={services.filter((x) => x.kind === s.kind).map((x) => ({ title: x.title, text: x.text, href: x.href }))} />}
+        {s.type === 'faq' && <Faq page={s.page} />}
+      </div>
+    </section>
+  );
+})}

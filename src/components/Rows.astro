@@ -1,0 +1,16 @@
+---
+// שורות צפופות (כותרת + טקסט קצר). כשיש href, הכותרת היא קישור.
+interface Props { items: { title: string; text?: string | string[]; href?: string }[]; numbered?: boolean }
+const { items, numbered = false } = Astro.props;
+import ReadMore from './ReadMore.astro';
+const Tag = numbered ? 'ol' : 'ul';
+---
+<Tag class:list={['rows', numbered && 'rows-num']}>
+  {items.map((it) => (
+    <li class:list={['row', it.href && 'row-link']}>
+      {it.href ? <a class="row-title" href={it.href}>{it.title}</a> : <h3 class="row-title">{it.title}</h3>}
+      {typeof it.text === 'string' && it.text && <p class="row-text">{it.text}</p>}
+      {Array.isArray(it.text) && it.text.length > 0 && <ReadMore paragraphs={it.text} visible={1} />}
+    </li>
+  ))}
+</Tag>

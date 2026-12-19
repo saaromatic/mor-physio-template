@@ -1,0 +1,53 @@
+---
+// כל עמודי האתר (חוץ מדף הבית ו-/book): עמוד = קובץ ב-src/content/site/<slug>.json
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PageSections from '../components/PageSections.astro';
+import CtaButton from '../components/CtaButton.astro';
+import Draft from '../components/Draft.astro';
+import fs from 'node:fs';
+import { getSite } from '../lib/site';
+import { graph, clinic, person, breadcrumbs, faqPage, course, book, service } from '../lib/schema';
+
+export async function getStaticPaths() {
+  return (await getCollection('site')).map((e) => ({ params: { slug: e.id }, props: { p: e.data } }));
+}
+const { slug } = Astro.params;
+const { p } = Astro.props;
+const site = await getSite();
+const path = `/${slug}`;
+// תמונת שיתוף לעמוד אם נוצרה (npm run og); אחרת תמונת ברירת המחדל מההגדרות
+const og = fs.existsSync(`public/og/${slug}.jpg`) ? `/og/${slug}.jpg` : undefined;
+const crumbs = [{ name: site.ui.home, path: '/' }, { name: p.crumb, path }];
+
+// נתונים מובנים. שאלות שמסומנות טיוטה לא נכנסות ל-FAQPage
+const faqPages = p.sections.filter((s: any) => s.type === 'faq').map((s: any) => s.page);
+const faqs = (await getCollection('faq')).map((f) => f.data).filter((f) => faqPages.includes(f.page) && !f.draft).sort((a, b) => a.order - b.order);
+const nodes: object[] = [breadcrumbs(site, crumbs)];
+if (faqs.length) nodes.push(faqPage(faqs));
+if (p.schema === 'about') nodes.push({ '@type': 'ProfilePage', mainEntity: person(site, p.hero.lead) }, clinic(site));
+if (p.schema === 'contact') nodes.push({ '@type': 'ContactPage', about: { '@id': clinic(site)['@id'] } }, clinic(site));
+if (p.schema === 'course') nodes.push(course(site, p, path));
+if (p.schema === 'book') nodes.push(book(site, p, path));
+if (p.schema === 'service') nodes.push(service(site, p, path));
+---
+<Layout title={p.seo.title} description={p.seo.description} path={path} og={og} jsonld={graph(...nodes)}>
+  <section class:list={['page-hero', p.hero.image && 'has-img']}>
+    <div class="wrap page-hero-inner">
+      <div class="page-hero-text">
+        <Breadcrumbs items={crumbs} />
+        {p.draft && <Draft />}
+        {p.hero.eyebrow && <p class="eyebrow">{p.hero.eyebrow}</p>}
+        <h1>{p.hero.title}</h1>
+        {p.hero.lead && <p class="lead">{p.hero.lead}</p>}
+        {p.hero.cta !== 'none' && <div class="actions"><CtaButton kind={p.hero.cta} course={p.course} /></div>}
+      </div>
+      {p.hero.image && (
+        <Image class="page-hero-img" src={p.hero.image} alt={p.hero.imageAlt ?? ''} widths={[480, 800, 1100]} sizes="(min-width: 900px) 460px, 100vw" loading="eager" fetchpriority="high" style={p.hero.imagePosition ? `object-position:${p.hero.imagePosition}` : undefined} />
+      )}
+    </div>
+  </section>
+  <PageSections sections={p.sections} page={slug} course={p.course} />
+</Layout>
